@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlowShift — Where Solana Money Is Moving</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🛰️ FlowShift <span>— Where Solana Money Is Moving</span></h1>
+    <p class="sub">Where is Solana money rotating <em>right now</em>? Narrative sectors ranked by
+    momentum and share of attention, breadth inside the Solana ecosystem, and the DEX pools
+    where on-chain flow is concentrating — auto-written into a brief you can share.
+    Every figure traces to a live CoinGecko endpoint. Nothing is invented.</p>
+    <div class="actions">
+      <button id="refresh">↻ Refresh live data</button>
+      <a class="btn" href="/api/brief.md">⬇ Download brief (.md)</a>
+      <button id="copy-share">⧉ Copy share text</button>
+      <span id="generated" class="muted"></span>
+    </div>
+  </header>
+
+  <div id="status">Loading live CoinGecko data…</div>
+  <div id="error" class="hidden"></div>
+  <main id="results" class="hidden">
+    <section id="cards" class="cards"></section>
+
+    <section>
+      <h2>Narrative rotation table</h2>
+      <p class="note">Score = 24h market-cap change (capped at ±15pp so a category
+      reclassification can't fake momentum) + 20 × turnover (24h volume ÷ market cap).
+      Attention share = sector's slice of tracked 24h volume. ⚠️ = move beyond ±15% in 24h,
+      usually CoinGecko reclassifying category membership — flagged, not sold as momentum.</p>
+      <div class="tablewrap"><table id="sectors"></table></div>
+    </section>
+
+    <section class="grid2">
+      <div><h2>Solana gainers (24h)</h2><div class="tablewrap"><table id="gainers"></table></div></div>
+      <div><h2>Solana losers (24h)</h2><div class="tablewrap"><table id="losers"></table></div></div>
+    </section>
+
+    <section>
+      <h2>On-chain attention — trending Solana DEX pools</h2>
+      <p class="note">Category volume is mostly CEX-reported. This is where Solana on-chain
+      flow actually is (GeckoTerminal, CoinGecko's on-chain dataset).</p>
+      <div class="tablewrap"><table id="pools"></table></div>
+    </section>
+
+    <section>
+      <h2>The brief (auto-written, downloadable)</h2>
+      <pre id="brief"></pre>
+    </section>
+
+    <section>
+      <h2>Sources</h2>
+      <ul id="sources"></ul>
+    </section>
+  </main>
+
+  <footer>
+    Data: CoinGecko API (<code>/coins/categories</code>, <code>/coins/markets?category=solana-ecosystem</code>,
+    <code>/global</code>) + GeckoTerminal public API for Solana pools (CoinGecko's on-chain pools
+    endpoints return HTTP 401 without a key — same dataset, public route).
+    Periods are labelled exactly as the API reports them (24h / 7d / 30d); the free API exposes
+    no historical category snapshots, so no week-over-week series is fabricated.
+    Not financial advice.
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
